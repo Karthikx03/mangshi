@@ -43,6 +43,22 @@ export const Route = createFileRoute("/system/supply")({
 });
 
 /* ------------------------------------------------------------------ */
+/*  Demo tag: shown instead of the menu on rows visitors can't change  */
+/* ------------------------------------------------------------------ */
+
+function DemoTag({ label, hint }: { label: string; hint: string }) {
+  return (
+    <span
+      title={hint}
+      aria-label={`${label}. ${hint}`}
+      className="ml-1 border border-border px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-clay"
+    >
+      {label}
+    </span>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /*  Kebab (⋮) dropdown                                                */
 /* ------------------------------------------------------------------ */
 
@@ -176,11 +192,11 @@ function SupplyScreen() {
   const [kg, setKg] = useState("");
   const [availableFrom, setAvailableFrom] = useState(() => new Date().toISOString().slice(0, 10));
   const [availableTo, setAvailableTo] = useState(() => new Date().toISOString().slice(0, 10));
-  const [state, setState] = useState<"idle" | "saving" | "saved">("idle");
+  const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
 
   const [campus, setCampus] = useState("");
   const [portions, setPortions] = useState("");
-  const [orderState, setOrderState] = useState<"idle" | "saving" | "saved">("idle");
+  const [orderState, setOrderState] = useState<"idle" | "saving" | "saved" | "error">("idle");
 
   // Edit/delete state for supply rows
   const [editingSupplyId, setEditingSupplyId] = useState<string | null>(null);
@@ -202,19 +218,28 @@ function SupplyScreen() {
     e.preventDefault();
     const v = VEG_OPTIONS.find((o) => o.veg_key === veg)!;
     const n = Number(kg);
-    if (!Number.isFinite(n) || n <= 0) return;
+    if (!Number.isFinite(n) || n <= 0 || n > 5000 || availableTo < availableFrom) {
+      setState("error");
+      return;
+    }
     setState("saving");
-    await submitSupply({
-      data: {
-        farmer_name: farmer,
-        veg_key: v.veg_key,
-        name_zh: v.name_zh,
-        name_en: v.name_en,
-        kg: n,
-        available_from: availableFrom,
-        available_to: availableTo,
-      },
-    });
+    try {
+      await submitSupply({
+        data: {
+          farmer_name: farmer,
+          veg_key: v.veg_key,
+          name_zh: v.name_zh,
+          name_en: v.name_en,
+          kg: n,
+          available_from: availableFrom,
+          available_to: availableTo,
+        },
+      });
+    } catch (err) {
+      console.warn("Saving supply failed", err);
+      setState("error");
+      return;
+    }
     await refresh();
     setKg("");
     setState("saved");
@@ -223,9 +248,18 @@ function SupplyScreen() {
   const onOrder = async (e: React.FormEvent) => {
     e.preventDefault();
     const n = Number(portions);
-    if (!Number.isFinite(n) || n <= 0) return;
+    if (!Number.isFinite(n) || n <= 0 || n > 5000) {
+      setOrderState("error");
+      return;
+    }
     setOrderState("saving");
-    await submitOrder({ data: { campus, portions: n } });
+    try {
+      await submitOrder({ data: { campus, portions: n } });
+    } catch (err) {
+      console.warn("Saving preorder failed", err);
+      setOrderState("error");
+      return;
+    }
     await refresh();
     setPortions("");
     setOrderState("saved");
@@ -407,6 +441,11 @@ function SupplyScreen() {
               {state === "saving" ? t("sys.supply.saving") : t("sys.supply.submit")}
             </button>
             {state === "saved" && <p className="mt-4 text-sm text-sage">{t("sys.supply.saved")}</p>}
+            {state === "error" && (
+              <p role="alert" className="mt-4 text-sm text-destructive">
+                {t("sys.supply.error")}
+              </p>
+            )}
           </form>
         </Reveal>
 
@@ -443,6 +482,11 @@ function SupplyScreen() {
             </button>
             {orderState === "saved" && (
               <p className="mt-4 text-sm text-sage">{t("sys.order.saved")}</p>
+            )}
+            {orderState === "error" && (
+              <p role="alert" className="mt-4 text-sm text-destructive">
+                {t("sys.supply.error")}
+              </p>
             )}
           </form>
         </Reveal>
@@ -520,14 +564,21 @@ function SupplyScreen() {
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       <p className="font-mono text-sm">{Number(s.kg).toLocaleString()} kg</p>
-                      <KebabMenu
-                        editLabel={t("sys.supply.edit")}
-                        deleteLabel={t("sys.supply.delete")}
-                        confirmLabel={t("sys.supply.delete")}
-                        cancelLabel={t("sys.supply.cancel")}
-                        onEdit={() => handleEditSupply(s)}
-                        onDelete={() => handleDeleteSupply(s.id)}
-                      />
+                      {s.locked ? (
+                        <DemoTag
+                          label={t("sys.supply.demoRow")}
+                          hint={t("sys.supply.demoRowHint")}
+                        />
+                      ) : (
+                        <KebabMenu
+                          editLabel={t("sys.supply.edit")}
+                          deleteLabel={t("sys.supply.delete")}
+                          confirmLabel={t("sys.supply.delete")}
+                          cancelLabel={t("sys.supply.cancel")}
+                          onEdit={() => handleEditSupply(s)}
+                          onDelete={() => handleDeleteSupply(s.id)}
+                        />
+                      )}
                     </div>
                   </div>
                 )}
@@ -593,14 +644,21 @@ function SupplyScreen() {
                       <p className="font-mono text-sm">
                         {p.portions} {t("sys.match.portions")}
                       </p>
-                      <KebabMenu
-                        editLabel={t("sys.order.edit")}
-                        deleteLabel={t("sys.order.delete")}
-                        confirmLabel={t("sys.order.delete")}
-                        cancelLabel={t("sys.supply.cancel")}
-                        onEdit={() => handleEditPreorder(p)}
-                        onDelete={() => handleDeletePreorder(p.id)}
-                      />
+                      {p.locked ? (
+                        <DemoTag
+                          label={t("sys.supply.demoRow")}
+                          hint={t("sys.supply.demoRowHint")}
+                        />
+                      ) : (
+                        <KebabMenu
+                          editLabel={t("sys.order.edit")}
+                          deleteLabel={t("sys.order.delete")}
+                          confirmLabel={t("sys.order.delete")}
+                          cancelLabel={t("sys.supply.cancel")}
+                          onEdit={() => handleEditPreorder(p)}
+                          onDelete={() => handleDeletePreorder(p.id)}
+                        />
+                      )}
                     </div>
                   </div>
                 )}

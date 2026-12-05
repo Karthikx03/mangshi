@@ -10,7 +10,7 @@ import picklingJars from "@/assets/pickling-jars.png";
 export const Route = createFileRoute("/culture")({
   head: () => ({
     meta: [
-      { title: "Hakka Culture — Hakka Blind Box" },
+      { title: "Hakka Culture — Mangshi 盲食" },
       {
         name: "description",
         content:
@@ -51,9 +51,7 @@ function Culture() {
           {t("culture.title1")} <span className="italic">{t("culture.title.scarcity")}</span>{" "}
           {t("culture.title2")} <span className="italic">{t("culture.title.generosity")}</span>
         </h1>
-        <p className="mt-8 max-w-2xl text-clay leading-relaxed text-lg">
-          {t("culture.body")}
-        </p>
+        <p className="mt-8 max-w-2xl text-clay leading-relaxed text-lg">{t("culture.body")}</p>
       </section>
 
       {/* FULL-BLEED IMAGE */}
@@ -77,9 +75,7 @@ function Culture() {
           <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-clay">
             {t("culture.notes.kicker")}
           </span>
-          <h2 className="mt-4 font-display text-4xl md:text-5xl">
-            {t("culture.notes.title")}
-          </h2>
+          <h2 className="mt-4 font-display text-4xl md:text-5xl">{t("culture.notes.title")}</h2>
 
           <div className="mt-16 grid md:grid-cols-2 gap-x-12 gap-y-16">
             {stories.map((s) => (
@@ -87,9 +83,7 @@ function Culture() {
                 <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-indigo-dye">
                   {s.no}
                 </span>
-                <h3 className="mt-3 font-display text-3xl leading-tight">
-                  {t(s.titleKey)}
-                </h3>
+                <h3 className="mt-3 font-display text-3xl leading-tight">{t(s.titleKey)}</h3>
                 <p className="mt-4 text-clay leading-relaxed">{t(s.bodyKey)}</p>
               </article>
             ))}
@@ -134,10 +128,8 @@ function Culture() {
           />
           <div className="mt-10 max-w-2xl">
             <p className="font-display text-2xl md:text-3xl leading-snug text-balance">
-              {t("culture.closing")}{" "}
-              <span className="italic">{t("culture.closing.surplus")}</span>{" "}
-              {t("culture.closing2")}{" "}
-              <span className="italic">{t("culture.closing.dinner")}</span>
+              {t("culture.closing")} <span className="italic">{t("culture.closing.surplus")}</span>{" "}
+              {t("culture.closing2")} <span className="italic">{t("culture.closing.dinner")}</span>
             </p>
           </div>
         </div>

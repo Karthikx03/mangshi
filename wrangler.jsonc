@@ -10,7 +10,7 @@
   // runtime, so the deployed Worker needs them here, not just in .env, which
   // only applies to local `vite dev`.
   "vars": {
-    "SUPABASE_URL": "https://tkvbeomlrgsqhtwlzten.supabase.co",
-    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_9BVqD9K_TC26KIJ04RCvIA_PrBKXuGF"
+    "SUPABASE_URL": "https://vzyizrulmtnletwhtcbc.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_BfBjWx1ySO0z1Kp75VXwQw_XWyVQCn5"
   },
 }

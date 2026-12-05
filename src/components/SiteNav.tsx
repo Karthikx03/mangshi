@@ -73,7 +73,8 @@ export function SiteNav() {
             className="w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full object-cover shrink-0 ring-2 ring-border group-hover:ring-indigo-dye/30 transition-all duration-500"
           />
           <span className="font-display italic text-xl sm:text-2xl md:text-3xl tracking-tight text-foreground truncate">
-            Mangshi <span className="not-italic text-clay text-sm sm:text-base md:text-lg">盲食</span>
+            Mangshi{" "}
+            <span className="not-italic text-clay text-sm sm:text-base md:text-lg">盲食</span>
           </span>
         </Link>
 

@@ -33,9 +33,15 @@ export function getLocalOverrides(): SystemOverrides {
     const parsed = JSON.parse(raw);
     return {
       deletedSupply: Array.isArray(parsed.deletedSupply) ? parsed.deletedSupply : [],
-      updatedSupply: parsed.updatedSupply && typeof parsed.updatedSupply === "object" ? parsed.updatedSupply : {},
+      updatedSupply:
+        parsed.updatedSupply && typeof parsed.updatedSupply === "object"
+          ? parsed.updatedSupply
+          : {},
       deletedPreorders: Array.isArray(parsed.deletedPreorders) ? parsed.deletedPreorders : [],
-      updatedPreorders: parsed.updatedPreorders && typeof parsed.updatedPreorders === "object" ? parsed.updatedPreorders : {},
+      updatedPreorders:
+        parsed.updatedPreorders && typeof parsed.updatedPreorders === "object"
+          ? parsed.updatedPreorders
+          : {},
     };
   } catch {
     return {
@@ -98,18 +104,12 @@ export const systemQueryOptions = queryOptions({
 
     const supply = rawData.supply
       .filter((s) => !overrides.deletedSupply.includes(s.id))
-      .map((s) =>
-        overrides.updatedSupply[s.id]
-          ? { ...s, ...overrides.updatedSupply[s.id] }
-          : s,
-      );
+      .map((s) => (overrides.updatedSupply[s.id] ? { ...s, ...overrides.updatedSupply[s.id] } : s));
 
     const preorders = rawData.preorders
       .filter((p) => !overrides.deletedPreorders.includes(p.id))
       .map((p) =>
-        overrides.updatedPreorders[p.id]
-          ? { ...p, ...overrides.updatedPreorders[p.id] }
-          : p,
+        overrides.updatedPreorders[p.id] ? { ...p, ...overrides.updatedPreorders[p.id] } : p,
       );
 
     return {

@@ -12,13 +12,13 @@ import hakkaTable from "@/assets/hakka-table.png";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Hakka Blind Box — Mama's hand, sealed in a box" },
+      { title: "Mangshi 盲食 — Hakka heritage meals from rescued harvest" },
       {
         name: "description",
         content:
           "Hakka heritage meals from rescued surplus produce, served sealed so the flavor — not the photo — leads the experience.",
       },
-      { property: "og:title", content: "Hakka Blind Box" },
+      { property: "og:title", content: "Mangshi 盲食" },
       {
         property: "og:description",
         content: "An experiential platform for Taiwan students.",
@@ -103,9 +103,7 @@ function Home() {
             <h3 className="mt-4 font-display text-4xl md:text-5xl leading-tight">
               {t("home.culture.title1")} <span className="italic">{t("home.culture.title2")}</span>
             </h3>
-            <p className="mt-6 text-clay leading-relaxed max-w-md">
-              {t("home.culture.body")}
-            </p>
+            <p className="mt-6 text-clay leading-relaxed max-w-md">{t("home.culture.body")}</p>
             <Link
               to="/culture"
               className="mt-8 inline-flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.25em] text-indigo-dye group"
@@ -138,9 +136,7 @@ function Home() {
               {t("home.box.title1")} <br />
               <span className="italic">{t("home.box.title2")}</span>
             </h3>
-            <p className="mt-6 max-w-md leading-relaxed opacity-80">
-              {t("home.box.body")}
-            </p>
+            <p className="mt-6 max-w-md leading-relaxed opacity-80">{t("home.box.body")}</p>
             <Link
               to="/box"
               className="mt-8 inline-flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.25em] group"
@@ -186,23 +182,40 @@ function Home() {
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="mb-8 flex items-end justify-between gap-6">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-clay">Mangshi / system</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-clay">
+                Mangshi / system
+              </p>
               <h2 className="mt-3 font-display text-4xl sm:text-5xl">盒子背後的系統</h2>
             </div>
-            <Link to="/system" className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-dye hover:text-foreground">
+            <Link
+              to="/system"
+              className="shrink-0 font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-dye hover:text-foreground"
+            >
               {t("nav.system")} →
             </Link>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             <Link to="/system" className="group relative min-h-72 overflow-hidden">
-              <img src={sealedBoxHands} alt="Student holding a sealed lunch box" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <img
+                src={sealedBoxHands}
+                alt="Student holding a sealed lunch box"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
               <div className="absolute inset-0 bg-foreground/35" />
-              <div className="relative flex min-h-72 items-end p-6 text-paper"><p className="font-display text-3xl">收成，成為一餐。</p></div>
+              <div className="relative flex min-h-72 items-end p-6 text-paper">
+                <p className="font-display text-3xl">收成，成為一餐。</p>
+              </div>
             </Link>
             <Link to="/system/match" className="group relative min-h-72 overflow-hidden">
-              <img src={hakkaTable} alt="Simple Hakka dishes set on a table" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <img
+                src={hakkaTable}
+                alt="Simple Hakka dishes set on a table"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
               <div className="absolute inset-0 bg-foreground/35" />
-              <div className="relative flex min-h-72 items-end p-6 text-paper"><p className="font-display text-3xl">每一口，都有來處。</p></div>
+              <div className="relative flex min-h-72 items-end p-6 text-paper">
+                <p className="font-display text-3xl">每一口，都有來處。</p>
+              </div>
             </Link>
           </div>
         </div>

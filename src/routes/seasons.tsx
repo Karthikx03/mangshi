@@ -90,9 +90,7 @@ function SeasonsPage() {
           <h1 className="mt-6 font-display text-4xl sm:text-5xl md:text-7xl leading-[1.05] text-balance">
             {t("seasons.title1")} <span className="italic">{t("seasons.title2")}</span>
           </h1>
-          <p className="mt-8 max-w-xl mx-auto text-clay leading-relaxed">
-            {t("seasons.body")}
-          </p>
+          <p className="mt-8 max-w-xl mx-auto text-clay leading-relaxed">{t("seasons.body")}</p>
         </div>
       </header>
 
@@ -186,9 +184,7 @@ function SeasonsPage() {
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-indigo-dye">
               {t("seasons.menu.kicker")}
             </span>
-            <h3 className="mt-4 font-display text-3xl md:text-4xl">
-              {t("seasons.menu.title")}
-            </h3>
+            <h3 className="mt-4 font-display text-3xl md:text-4xl">{t("seasons.menu.title")}</h3>
             <p className="mt-4 max-w-xl text-sm text-clay leading-relaxed">
               {t("seasons.menu.body")}
             </p>
@@ -209,9 +205,7 @@ function SeasonsPage() {
 
                   <p className="mt-6 font-display text-5xl text-indigo-dye">
                     {item.portions.toLocaleString()}
-                    <span className="text-base text-clay ml-2">
-                      {t("seasons.portions")}
-                    </span>
+                    <span className="text-base text-clay ml-2">{t("seasons.portions")}</span>
                   </p>
                   <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-clay">
                     {item.kgUsed.toLocaleString()} kg {t("seasons.used")}
@@ -292,9 +286,7 @@ function SeasonsPage() {
             <h3 className="mt-4 font-display text-3xl md:text-4xl leading-tight">
               {t("seasons.method.title")}
             </h3>
-            <p className="mt-5 text-clay leading-relaxed max-w-xl">
-              {t("seasons.method.body")}
-            </p>
+            <p className="mt-5 text-clay leading-relaxed max-w-xl">{t("seasons.method.body")}</p>
           </div>
         </div>
       </section>

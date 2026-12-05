@@ -15,7 +15,8 @@ export const Route = createFileRoute("/system/")({
       { property: "og:title", content: "系統 System — Mangshi 盲食" },
       {
         property: "og:description",
-        content: "Farmer supply, menu matching, kitchen plan and live impact for the Hakka blind box.",
+        content:
+          "Farmer supply, menu matching, kitchen plan and live impact for the Hakka blind box.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

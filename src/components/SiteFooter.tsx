@@ -13,9 +13,7 @@ export function SiteFooter() {
           >
             Mangshi <span className="not-italic text-clay text-base">盲食</span>
           </Link>
-          <p className="mt-4 text-sm text-clay leading-relaxed max-w-xs">
-            {t("footer.tagline")}
-          </p>
+          <p className="mt-4 text-sm text-clay leading-relaxed max-w-xs">{t("footer.tagline")}</p>
           <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-clay/60">
             {t("footer.region")}
           </p>
@@ -25,19 +23,34 @@ export function SiteFooter() {
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-clay/60 mb-1">
             {t("footer.explore")}
           </span>
-          <Link to="/culture" className="text-sm hover:text-indigo-dye transition-colors duration-300 w-fit">
+          <Link
+            to="/culture"
+            className="text-sm hover:text-indigo-dye transition-colors duration-300 w-fit"
+          >
             {t("footer.link.culture")}
           </Link>
-          <Link to="/system" className="text-sm hover:text-indigo-dye transition-colors duration-300 w-fit">
+          <Link
+            to="/system"
+            className="text-sm hover:text-indigo-dye transition-colors duration-300 w-fit"
+          >
             {t("nav.system")}
           </Link>
-          <Link to="/box" className="text-sm hover:text-indigo-dye transition-colors duration-300 w-fit">
+          <Link
+            to="/box"
+            className="text-sm hover:text-indigo-dye transition-colors duration-300 w-fit"
+          >
             {t("footer.link.box")}
           </Link>
-          <Link to="/mission" className="text-sm hover:text-indigo-dye transition-colors duration-300 w-fit">
+          <Link
+            to="/mission"
+            className="text-sm hover:text-indigo-dye transition-colors duration-300 w-fit"
+          >
             {t("footer.link.mission")}
           </Link>
-          <Link to="/join" className="text-sm hover:text-indigo-dye transition-colors duration-300 w-fit">
+          <Link
+            to="/join"
+            className="text-sm hover:text-indigo-dye transition-colors duration-300 w-fit"
+          >
             {t("footer.link.join")}
           </Link>
         </div>

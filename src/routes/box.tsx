@@ -8,7 +8,7 @@ import type { TranslationKey } from "@/lib/translations";
 export const Route = createFileRoute("/box")({
   head: () => ({
     meta: [
-      { title: "The Blind Box — Hakka Blind Box" },
+      { title: "The Blind Box — Mangshi 盲食" },
       {
         name: "description",
         content:
@@ -17,8 +17,7 @@ export const Route = createFileRoute("/box")({
       { property: "og:title", content: "The Blind Box" },
       {
         property: "og:description",
-        content:
-          "Hover, tap, reveal. A small ritual against visual bias and food waste.",
+        content: "Hover, tap, reveal. A small ritual against visual bias and food waste.",
       },
       { property: "og:url", content: "/box" },
     ],
@@ -33,13 +32,7 @@ const sample = {
   protein: "26g",
   carbs: "58g",
   fat: "14g",
-  ingredientKeys: [
-    "box.ing1",
-    "box.ing2",
-    "box.ing3",
-    "box.ing4",
-    "box.ing5",
-  ] as TranslationKey[],
+  ingredientKeys: ["box.ing1", "box.ing2", "box.ing3", "box.ing4", "box.ing5"] as TranslationKey[],
 };
 
 const whys: Array<{ no: string; titleKey: TranslationKey; bodyKey: TranslationKey }> = [
@@ -65,9 +58,7 @@ function BoxPage() {
           {t("box.title1")} <br />
           {t("box.title2")} <span className="italic">{t("box.title.see")}</span>
         </h1>
-        <p className="mt-8 max-w-xl mx-auto text-clay leading-relaxed text-lg">
-          {t("box.body")}
-        </p>
+        <p className="mt-8 max-w-xl mx-auto text-clay leading-relaxed text-lg">{t("box.body")}</p>
       </section>
 
       {/* INTERACTIVE BOX */}
@@ -93,9 +84,7 @@ function BoxPage() {
                     {t("box.sealed")}
                   </span>
                   <div className="w-24 h-24 sm:w-32 sm:h-32 border border-paper/30 rotate-45 flex items-center justify-center shrink-0">
-                    <span className="-rotate-45 font-display text-4xl sm:text-5xl italic">
-                      H
-                    </span>
+                    <span className="-rotate-45 font-display text-4xl sm:text-5xl italic">H</span>
                   </div>
                   <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.3em] opacity-60">
                     {t("box.tap")}
@@ -178,9 +167,7 @@ function BoxPage() {
           <div className="mt-16 grid md:grid-cols-3 gap-12">
             {whys.map((c) => (
               <article key={c.no}>
-                <span className="font-display italic text-3xl text-paper/70">
-                  {c.no}
-                </span>
+                <span className="font-display italic text-3xl text-paper/70">{c.no}</span>
                 <h3 className="mt-3 font-display text-2xl">{t(c.titleKey)}</h3>
                 <p className="mt-4 text-paper/80 leading-relaxed">{t(c.bodyKey)}</p>
               </article>

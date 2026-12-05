@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -9,13 +9,13 @@ import { submitJoinRequest } from "@/lib/join.functions";
 export const Route = createFileRoute("/join")({
   head: () => ({
     meta: [
-      { title: "Join — Hakka Blind Box" },
+      { title: "Join — Mangshi 盲食" },
       {
         name: "description",
         content:
           "Be among the first students to open a box, or partner with us as a farm, school, or volunteer.",
       },
-      { property: "og:title", content: "Join · Hakka Blind Box" },
+      { property: "og:title", content: "Join · Mangshi 盲食" },
       {
         property: "og:description",
         content: "Sign up for the first batch of Hakka surprise meals.",
@@ -36,6 +36,18 @@ function Join() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("student");
   const [note, setNote] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // The farmer / university notes below route people into this same form with the
+  // right role picked, so every enquiry lands in join_requests instead of an inbox.
+  function signUpAs(nextRole: string) {
+    setRole(nextRole);
+    setSubmitted(false);
+    requestAnimationFrame(() => {
+      formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      formRef.current?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+    });
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -77,7 +89,7 @@ function Join() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="grid gap-6">
+              <form ref={formRef} onSubmit={onSubmit} className="grid gap-6">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <label className="block">
                     <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-clay">
@@ -154,23 +166,25 @@ function Join() {
           <div className="mt-24 grid md:grid-cols-2 gap-10 border-t border-foreground/10 pt-10">
             <div>
               <h3 className="font-display text-2xl">{t("join.farmers.title")}</h3>
-              <p className="mt-3 text-clay leading-relaxed">
-                {t("join.farmers.body1")}
-                <a className="underline text-indigo-dye" href="mailto:farm@hakkabox.tw">
-                  farm@hakkabox.tw
-                </a>
-                .
-              </p>
+              <p className="mt-3 text-clay leading-relaxed">{t("join.farmers.body1")}</p>
+              <button
+                type="button"
+                onClick={() => signUpAs("farm")}
+                className="mt-4 underline underline-offset-4 text-indigo-dye font-mono text-[11px] uppercase tracking-[0.2em]"
+              >
+                {t("join.farmers.cta")} →
+              </button>
             </div>
             <div>
               <h3 className="font-display text-2xl">{t("join.universities.title")}</h3>
-              <p className="mt-3 text-clay leading-relaxed">
-                {t("join.universities.body1")}
-                <a className="underline text-indigo-dye" href="mailto:campus@hakkabox.tw">
-                  campus@hakkabox.tw
-                </a>
-                .
-              </p>
+              <p className="mt-3 text-clay leading-relaxed">{t("join.universities.body1")}</p>
+              <button
+                type="button"
+                onClick={() => signUpAs("school")}
+                className="mt-4 underline underline-offset-4 text-indigo-dye font-mono text-[11px] uppercase tracking-[0.2em]"
+              >
+                {t("join.universities.cta")} →
+              </button>
             </div>
           </div>
         </div>

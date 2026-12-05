@@ -311,14 +311,16 @@ export const translations = {
 
   "join.farmers.title": { en: "For farmers", zh: "給農夫" },
   "join.farmers.body1": {
-    en: "If you're a Taoyuan, Hsinchu or Miaoli grower with surplus produce, we'll come pick it up. Email ",
-    zh: "如果你是桃園、新竹或苗栗有剩食的農夫,我們會去取貨。請來信 ",
+    en: "If you're a Taoyuan, Hsinchu or Miaoli grower with surplus produce, we'll come pick it up.",
+    zh: "如果你是桃園、新竹或苗栗有剩食的農夫,我們會去取貨。",
   },
+  "join.farmers.cta": { en: "Sign up as a farm", zh: "以農友身分登記" },
   "join.universities.title": { en: "For universities", zh: "給大學" },
   "join.universities.body1": {
-    en: "Bring the box to your campus dining program. Email ",
-    zh: "把盲盒帶進你的校園餐飲計畫。請來信 ",
+    en: "Bring the box to your campus dining program.",
+    zh: "把盲盒帶進你的校園餐飲計畫。",
   },
+  "join.universities.cta": { en: "Sign up as a school", zh: "以學校身分登記" },
 
   // ---------- SEASONS / SURPLUS CALENDAR ----------
   "seasons.kicker": {
@@ -398,6 +400,15 @@ export const translations = {
   "sys.supply.saved": { en: "Batch logged. Thank you.", zh: "已登錄,謝謝您。" },
   "sys.supply.list": { en: "Available batches", zh: "可用批次" },
   "sys.supply.empty": { en: "No batches yet.", zh: "尚無批次。" },
+  "sys.supply.demoRow": { en: "Demo", zh: "示範" },
+  "sys.supply.demoRowHint": {
+    en: "Part of the demo data, so it can't be edited or deleted. Add your own entry to try that.",
+    zh: "這是示範資料,無法編輯或刪除。新增一筆你自己的資料來試試看。",
+  },
+  "sys.supply.error": {
+    en: "That didn't save. Check the amount and dates, then try again.",
+    zh: "未能儲存,請確認數量與日期後再試一次。",
+  },
   "sys.supply.window": { en: "Window", zh: "可取期間" },
   "sys.supply.edit": { en: "Edit", zh: "編輯" },
   "sys.supply.delete": { en: "Delete", zh: "刪除" },

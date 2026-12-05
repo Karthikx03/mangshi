@@ -11,6 +11,8 @@ export type SupplyRow = {
   available_from: string;
   available_to: string;
   status: string;
+  /** Demo rows seeded with the project; visitors can read but not change them. */
+  locked?: boolean;
 };
 
 export type Preorder = {
@@ -18,6 +20,7 @@ export type Preorder = {
   order_date: string;
   campus: string;
   portions: number;
+  locked?: boolean;
 };
 
 export type MatchIngredient = {

@@ -18,7 +18,8 @@ export const Route = createFileRoute("/system/match")({
       { property: "og:title", content: "菜單配對 Menu Matching — Mangshi 盲食" },
       {
         property: "og:description",
-        content: "Match today's menu: maximize surplus use within confirmed orders and kitchen limits.",
+        content:
+          "Match today's menu: maximize surplus use within confirmed orders and kitchen limits.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,8 +34,7 @@ function MatchScreen() {
   const [ran, setRan] = useState(false);
 
   const result = useMemo(
-    () =>
-      data ? matchMenus(data.supply, data.preorders, data.recipes) : null,
+    () => (data ? matchMenus(data.supply, data.preorders, data.recipes) : null),
     [data],
   );
 
@@ -101,7 +101,10 @@ function MatchScreen() {
                 </p>
                 <ul className="mt-5 space-y-2 text-sm">
                   {item.ingredients.map((ing) => (
-                    <li key={ing.veg_key} className="flex justify-between gap-4 border-b border-border pb-2">
+                    <li
+                      key={ing.veg_key}
+                      className="flex justify-between gap-4 border-b border-border pb-2"
+                    >
                       <span>
                         {lang === "zh" ? ing.name_zh : ing.name_en}
                         <span className="ml-2 font-mono text-[9px] uppercase tracking-[0.15em] text-clay">

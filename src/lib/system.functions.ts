@@ -3,6 +3,15 @@ import type { Recipe } from "./seasons";
 import type { Preorder, SupplyRow } from "./matching";
 import type { TablesUpdate } from "@/integrations/supabase/types";
 
+const isIsoDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
+
+/** RLS silently skips rows a visitor may not change (the locked demo set), so check that one was hit. */
+function assertChanged(rows: { id: string }[] | null) {
+  if (!rows || rows.length === 0) {
+    throw new Error("This entry is part of the demo data and can't be changed.");
+  }
+}
+
 export const getSystemData = createServerFn({ method: "GET" }).handler(async () => {
   const { publicServerClient } = await import("./db.server");
   const supabase = publicServerClient();
@@ -11,13 +20,13 @@ export const getSystemData = createServerFn({ method: "GET" }).handler(async () 
     supabase
       .from("farm_supply")
       .select(
-        "id, farmer_name, veg_key, name_zh, name_en, kg, available_from, available_to, status",
+        "id, farmer_name, veg_key, name_zh, name_en, kg, available_from, available_to, status, locked",
       )
       .order("created_at", { ascending: false })
       .limit(60),
     supabase
       .from("preorders")
-      .select("id, order_date, campus, portions")
+      .select("id, order_date, campus, portions, locked")
       .order("created_at", { ascending: false })
       .limit(60),
     supabase.from("recipes").select("*").order("code"),
@@ -84,14 +93,19 @@ export const addSupply = createServerFn({ method: "POST" })
       if (!input.veg_key || !Number.isFinite(kg) || kg <= 0 || kg > 5000) {
         throw new Error("Invalid supply entry");
       }
+      const from = input.available_from || new Date().toISOString().slice(0, 10);
+      const to = input.available_to || from;
+      if (!isIsoDate(from) || !isIsoDate(to) || to < from) {
+        throw new Error("The pickup window must end on or after the day it starts.");
+      }
       return {
         farmer_name: String(input.farmer_name || "").slice(0, 60) || "示範農友",
         veg_key: String(input.veg_key).slice(0, 40),
         name_zh: String(input.name_zh).slice(0, 40),
         name_en: String(input.name_en).slice(0, 60),
         kg: Math.round(kg * 10) / 10,
-        available_from: input.available_from || new Date().toISOString().slice(0, 10),
-        available_to: input.available_to || new Date().toISOString().slice(0, 10),
+        available_from: from,
+        available_to: to,
       };
     },
   )
@@ -124,8 +138,13 @@ export const deleteSupply = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const { publicServerClient } = await import("./db.server");
-    const { error } = await publicServerClient().from("farm_supply").delete().eq("id", data.id);
+    const { data: rows, error } = await publicServerClient()
+      .from("farm_supply")
+      .delete()
+      .eq("id", data.id)
+      .select("id");
     if (error) throw error;
+    assertChanged(rows);
     return { ok: true };
   });
 
@@ -155,16 +174,24 @@ export const updateSupply = createServerFn({ method: "POST" })
       }
       if (input.available_from !== undefined) patch.available_from = input.available_from;
       if (input.available_to !== undefined) patch.available_to = input.available_to;
+      for (const d of [patch.available_from, patch.available_to]) {
+        if (d !== undefined && !isIsoDate(d)) throw new Error("Invalid date");
+      }
+      if (patch.available_from && patch.available_to && patch.available_to < patch.available_from) {
+        throw new Error("The pickup window must end on or after the day it starts.");
+      }
       return { id: String(input.id), patch };
     },
   )
   .handler(async ({ data }) => {
     const { publicServerClient } = await import("./db.server");
-    const { error } = await publicServerClient()
+    const { data: rows, error } = await publicServerClient()
       .from("farm_supply")
       .update(data.patch)
-      .eq("id", data.id);
+      .eq("id", data.id)
+      .select("id");
     if (error) throw error;
+    assertChanged(rows);
     return { ok: true };
   });
 
@@ -175,8 +202,13 @@ export const deletePreorder = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const { publicServerClient } = await import("./db.server");
-    const { error } = await publicServerClient().from("preorders").delete().eq("id", data.id);
+    const { data: rows, error } = await publicServerClient()
+      .from("preorders")
+      .delete()
+      .eq("id", data.id)
+      .select("id");
     if (error) throw error;
+    assertChanged(rows);
     return { ok: true };
   });
 
@@ -195,10 +227,12 @@ export const updatePreorder = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const { publicServerClient } = await import("./db.server");
-    const { error } = await publicServerClient()
+    const { data: rows, error } = await publicServerClient()
       .from("preorders")
       .update(data.patch)
-      .eq("id", data.id);
+      .eq("id", data.id)
+      .select("id");
     if (error) throw error;
+    assertChanged(rows);
     return { ok: true };
   });

@@ -78,10 +78,7 @@ export function planMonth(surplus: SurplusRow[], recipes: Recipe[]): MonthPlan {
   const initial = new Map(stock);
 
   const surplusScore = (r: Recipe) =>
-    r.ingredients.reduce(
-      (sum, i) => sum + (initial.get(i.veg_key) ?? 0) * Number(i.kg_per_100),
-      0,
-    );
+    r.ingredients.reduce((sum, i) => sum + (initial.get(i.veg_key) ?? 0) * Number(i.kg_per_100), 0);
 
   const candidates = recipes
     .filter((r) => r.ingredients.some((i) => i.is_core && initial.has(i.veg_key)))

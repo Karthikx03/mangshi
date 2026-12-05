@@ -10,13 +10,13 @@ import { CountUp } from "@/components/Reveal";
 export const Route = createFileRoute("/mission")({
   head: () => ({
     meta: [
-      { title: "Mission — Hakka Blind Box" },
+      { title: "Mission — Mangshi 盲食" },
       {
         name: "description",
         content:
           "Why we exist: 94% of Taiwan's vegetables stay domestic, fields are tilled back under, and students still can't afford a balanced meal.",
       },
-      { property: "og:title", content: "Mission · Hakka Blind Box" },
+      { property: "og:title", content: "Mission · Mangshi 盲食" },
       {
         property: "og:description",
         content:
@@ -29,7 +29,13 @@ export const Route = createFileRoute("/mission")({
   component: Mission,
 });
 
-const stats: Array<{ value: number; prefix?: string; suffix?: string; labelKey: TranslationKey; bodyKey: TranslationKey }> = [
+const stats: Array<{
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  labelKey: TranslationKey;
+  bodyKey: TranslationKey;
+}> = [
   { value: 94, suffix: "%", labelKey: "mission.stat1.label", bodyKey: "mission.stat1.body" },
   { value: 10, prefix: "NT$", labelKey: "mission.stat2.label", bodyKey: "mission.stat2.body" },
   { value: 330, suffix: "k T", labelKey: "mission.stat3.label", bodyKey: "mission.stat3.body" },
@@ -59,9 +65,7 @@ function Mission() {
           {t("mission.title2")} <span className="italic">{t("mission.title.cant")}</span>{" "}
           {t("mission.title3")}
         </h1>
-        <p className="mt-8 max-w-2xl text-clay leading-relaxed text-lg">
-          {t("mission.body")}
-        </p>
+        <p className="mt-8 max-w-2xl text-clay leading-relaxed text-lg">{t("mission.body")}</p>
       </section>
 
       {/* FULL-BLEED FARM */}
@@ -85,22 +89,19 @@ function Mission() {
           <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-clay">
             {t("mission.numbers.kicker")}
           </span>
-          <h2 className="mt-4 font-display text-4xl md:text-5xl">
-            {t("mission.numbers.title")}
-          </h2>
+          <h2 className="mt-4 font-display text-4xl md:text-5xl">{t("mission.numbers.title")}</h2>
 
           <div className="mt-16 grid md:grid-cols-2 gap-x-16 gap-y-20">
             {stats.map((s) => (
               <article key={s.labelKey} className="border-t border-foreground/10 pt-8">
                 <p className="font-display italic text-7xl md:text-8xl text-indigo-dye leading-none">
-                  {s.prefix}<CountUp to={s.value} suffix={s.suffix} />
+                  {s.prefix}
+                  <CountUp to={s.value} suffix={s.suffix} />
                 </p>
                 <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.3em] text-clay">
                   {t(s.labelKey)}
                 </p>
-                <p className="mt-4 text-foreground/80 leading-relaxed max-w-md">
-                  {t(s.bodyKey)}
-                </p>
+                <p className="mt-4 text-foreground/80 leading-relaxed max-w-md">{t(s.bodyKey)}</p>
               </article>
             ))}
           </div>
@@ -117,9 +118,7 @@ function Mission() {
             {t("mission.three.title1")} <br />
             <span className="italic">{t("mission.three.title2")}</span>
           </h2>
-          <p className="mt-8 max-w-2xl leading-relaxed opacity-80">
-            {t("mission.three.body")}
-          </p>
+          <p className="mt-8 max-w-2xl leading-relaxed opacity-80">{t("mission.three.body")}</p>
         </div>
       </section>
 
